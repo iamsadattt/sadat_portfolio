@@ -101,7 +101,7 @@ export default function App() {
             <div className="h-px bg-gradient-to-r from-transparent via-[var(--border)] to-transparent" />
           </div>
 
-          <Education onCopy={handleCopy} onOpenProject={(id) => setDrawerProjectId(id)} />
+          <Education onCopy={handleCopy} />
 
           <div className="mx-auto max-w-6xl px-5 sm:px-8">
             <div className="h-px bg-gradient-to-r from-transparent via-[var(--border)] to-transparent" />

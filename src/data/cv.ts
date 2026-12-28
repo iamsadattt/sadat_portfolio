@@ -377,11 +377,6 @@ export const EDUCATION = [
     institution: 'University of Asia Pacific',
     location: 'Dhaka, Bangladesh',
     period: 'Jan 2023 – Dec 2026',
-    thesis: {
-      title: 'CapsiLeaf – Chili Cultivar Classifier',
-      detail: 'Fine-tuned ResNet50 pipeline achieving 91.98% test accuracy across 18 cultivars (Team of 3).',
-      liveUrl: 'https://capsileaf.streamlit.app',
-    },
   },
 ];
 
