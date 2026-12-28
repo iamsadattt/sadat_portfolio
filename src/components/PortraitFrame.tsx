@@ -27,31 +27,11 @@ export function PortraitFrame() {
       {/* Main 4:5 portrait frame */}
       <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[1.5rem] border border-[var(--border-strong)] bg-white shadow-xl ring-1 ring-inset ring-black/5">
         {PHOTO_SRC ? (
-          <>
-            <img
-              src={PHOTO_SRC}
-              alt={`${PROFILE.name} — ${PROFILE.role}`}
-              className="h-full w-full object-cover object-top brightness-[0.98] contrast-[1.02] dark:brightness-[0.93]"
-            />
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-slate-950/65 via-slate-950/20 to-transparent"
-            />
-            <div className="absolute inset-x-3.5 bottom-3.5 flex items-center justify-between gap-2 rounded-xl border border-white/15 bg-slate-950/65 px-3.5 py-2.5 text-white backdrop-blur-md">
-              <div className="min-w-0">
-                <p className="truncate font-display text-sm font-bold leading-tight">
-                  {PROFILE.name}
-                </p>
-                <p className="truncate font-mono text-[10.5px] text-white/80">
-                  {PROFILE.role}
-                </p>
-              </div>
-              <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-white/20 bg-white/10 px-2 py-0.5 font-mono text-[10px] text-white/90">
-                <MapPin className="h-2.5 w-2.5 text-teal-300" />
-                Dhaka
-              </span>
-            </div>
-          </>
+          <img
+            src={PHOTO_SRC}
+            alt={`${PROFILE.name} — ${PROFILE.role}`}
+            className="h-full w-full object-cover object-top brightness-[0.98] contrast-[1.02] dark:brightness-[0.93]"
+          />
         ) : (
           <div className="relative flex h-full w-full flex-col items-center justify-center p-6 text-center">
             {/* Soft background texture */}
