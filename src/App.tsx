@@ -113,16 +113,9 @@ export default function App() {
         <footer className="no-print border-t border-[var(--border)] py-8">
           <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-5 text-xs text-[var(--text-muted)] sm:flex-row sm:px-8">
             <p>
-              © {new Date().getFullYear()} <span className="font-medium text-[var(--text)]">{PROFILE.name}</span> · Built with React, TypeScript &amp; Tailwind CSS.
+              © {new Date().getFullYear()} <span className="font-medium text-[var(--text)]">{PROFILE.name}</span>
             </p>
             <div className="flex items-center gap-4">
-              <button
-                type="button"
-                onClick={() => setCommandOpen(true)}
-                className="font-mono text-[11px] transition-colors hover:text-[var(--accent)] cursor-pointer"
-              >
-                Ctrl+K Palette
-              </button>
               <a
                 href="#top"
                 className="inline-flex items-center gap-1 transition-colors hover:text-[var(--text)]"
