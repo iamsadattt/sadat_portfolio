@@ -78,8 +78,8 @@ export function CommandPalette({
       {
         id: 'act-resume',
         group: 'Quick Actions',
-        label: 'View / Print CV',
-        hint: 'A4 PDF',
+        label: 'View / Download CV',
+        hint: 'PDF',
         icon: FileText,
         action: () => {
           onClose();

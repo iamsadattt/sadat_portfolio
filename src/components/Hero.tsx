@@ -123,7 +123,7 @@ export function Hero({ onCopy, onOpenResume }: HeroProps) {
                 className="inline-flex items-center gap-2 rounded-xl border border-[var(--border-strong)] bg-[var(--surface)] px-5 py-2.5 text-sm font-semibold text-[var(--text)] transition-colors hover:border-[var(--accent-border)] hover:bg-[var(--accent-soft)] hover:text-[var(--accent-strong)] cursor-pointer"
               >
                 <FileText className="h-4 w-4" />
-                View / Print CV
+                View / Download CV
               </button>
             </motion.div>
 
