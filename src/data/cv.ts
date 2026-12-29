@@ -414,7 +414,9 @@ ${PROJECTS.map(
 ).join('\n\n')}
 
 EDUCATION
-B.Sc. in Computer Science & Engineering — University of Asia Pacific, Dhaka, Bangladesh | Jan 2023 – Dec 2026
+B.Sc. in CSE — University of Asia Pacific, Dhaka (2023 – 2026) | CGPA: 3.10/4.00
+HSC (Science) — President Professor Dr. Iajuddin Ahmed Residential Model School and College, Dhaka (2021) | GPA: 4.67/5.00
+SSC (Science) — Ichhapura Government Model High School, Dhaka (2019) | GPA: 4.61/5.00
 
 REFERENCE
 ${REFERENCE.name}, ${REFERENCE.role}, ${REFERENCE.institution} (${REFERENCE.relation}) · ${REFERENCE.phone}
