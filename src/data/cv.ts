@@ -13,7 +13,7 @@ export interface ArchitectureStep {
 }
 
 export interface Project {
-  id: 'myonez' | 'voluntree' | 'capsileaf';
+  id: 'myonez' | 'alvix' | 'voluntree' | 'capsileaf';
   title: string;
   subtitle: string;
   context: string;
@@ -152,6 +152,80 @@ export const PROJECTS: Project[] = [
       'Designed around clean API contracts so web and mobile clients stay decoupled while Celery/Redis handles timed reminders reliably.',
   },
   {
+    id: 'alvix',
+    title: 'Alvix Portal',
+    subtitle: 'Education Consultancy Mobile App & Deployment',
+    context: 'Full-Stack · Mobile App & Cloud Deploy',
+    year: '2026–2027',
+    role: 'Mobile App Developer, Auth Integration & DevOps',
+    categories: ['fullstack', 'backend'],
+    summary:
+      'Full-parity React Native/Expo Android companion app and production Vercel + Neon deployment for an education consultancy portal managing applicants, document checklists, applications, and PDF/Excel dossiers across three roles.',
+    highlights: [
+      'Built the full-parity React Native/Expo Android app (Super Admin, Admin, Applicant) with dashboards, applicant dossiers, document checklists, application tracking, master data CRUD, and native PDF/Excel share exports.',
+      'Added JWT + atomic rotating refresh token authentication (NestJS, PostgreSQL) with single-flight silent refresh and encrypted expo-secure-store persistence while keeping existing web HttpOnly cookie auth intact.',
+      'Engineered flash-free directional horizontal tab slides and unified 240ms JSStack sub-page transitions with Material 3 active tab pills and custom launcher icons.',
+      'Deployed web and API together on Vercel Services with Neon Postgres (automated idempotent migrations and seeding) and shipped a signed APK release via Expo EAS.',
+    ],
+    stack: [
+      'React Native',
+      'Expo',
+      'TypeScript',
+      'NestJS',
+      'Neon Postgres',
+      'PostgreSQL',
+      'Vercel Services',
+      'Expo EAS',
+      'JWT',
+    ],
+    links: [
+      {
+        label: 'Live Portal',
+        href: 'https://alvix-portal-eta.vercel.app',
+        kind: 'live',
+      },
+      {
+        label: 'Download APK',
+        href: 'https://github.com/iamsadattt/alvix-p0rtal/releases/download/v1.0.0/application-d90b4cb9-16ea-4f74-8090-e36919a062d6.apk',
+        kind: 'apk',
+      },
+      {
+        label: 'GitHub',
+        href: 'https://github.com/iamsadattt/alvix-p0rtal',
+        kind: 'github',
+      },
+    ],
+    metrics: [
+      { label: 'Roles', value: '3 (Full Parity)' },
+      { label: 'Mobile Auth', value: 'Bearer + Refresh' },
+      { label: 'Hosting', value: 'Vercel + Neon' },
+    ],
+    architecture: [
+      {
+        title: 'Expo SDK 58 Android Client',
+        detail: 'Role-scoped tab bars with flash-free 240ms directional slides, JSStack sub-pages, and native PDF/Excel sharing.',
+        tag: 'MOBILE',
+      },
+      {
+        title: 'Dual Auth Layer (NestJS)',
+        detail: 'Accepts Bearer JWTs for mobile alongside HttpOnly cookies for web, backed by atomic UPDATE ... RETURNING refresh rotation.',
+        tag: 'AUTH',
+      },
+      {
+        title: 'Vercel Services Routing',
+        detail: 'Single project routes /api/* to NestJS (stripping the prefix) and /* to Next.js with Node layout cookie guards.',
+        tag: 'CLOUD',
+      },
+      {
+        title: 'Neon Postgres + Expo EAS',
+        detail: 'SSL pooled connections, automated idempotent migration/seed on build, and signed APK distribution via GitHub Releases.',
+        tag: 'DATA / RELEASE',
+      },
+    ],
+    keyTakeaway:
+      'Pairing single-flight token refresh on the client with atomic refresh-token rotation on the API keeps mobile sessions seamless and replay-resistant without disrupting web cookie auth.',
+  },
+  {
     id: 'voluntree',
     title: 'VolunTree',
     subtitle: 'Volunteer & NGO Management System',
@@ -285,8 +359,8 @@ export const SKILL_GROUPS: SkillGroup[] = [
       { name: 'Python', projects: ['myonez', 'voluntree', 'capsileaf'] },
       { name: 'Django', projects: ['myonez', 'voluntree'] },
       { name: 'Django REST Framework', projects: ['myonez'] },
-      { name: 'REST API Design', projects: ['myonez', 'voluntree'] },
-      { name: 'API-First Architecture', projects: ['myonez'] },
+      { name: 'REST API Design', projects: ['myonez', 'alvix', 'voluntree'] },
+      { name: 'API-First Architecture', projects: ['myonez', 'alvix'] },
       { name: 'Celery', projects: ['myonez'] },
       { name: 'Redis', projects: ['myonez'] },
       { name: 'JavaScript', projects: ['voluntree'] },
@@ -303,9 +377,9 @@ export const SKILL_GROUPS: SkillGroup[] = [
     shortLabel: 'Security',
     description: 'Authentication lifecycles, permission boundaries, and external service wiring.',
     skills: [
-      { name: 'JWT Authentication', projects: ['myonez'] },
-      { name: 'Role-Based Access Control', projects: ['voluntree', 'myonez'] },
-      { name: 'Authorization Middleware', projects: ['myonez', 'voluntree'] },
+      { name: 'JWT Authentication', projects: ['myonez', 'alvix'] },
+      { name: 'Role-Based Access Control', projects: ['voluntree', 'alvix', 'myonez'] },
+      { name: 'Authorization Middleware', projects: ['myonez', 'alvix', 'voluntree'] },
       { name: 'Third-Party Integrations', projects: ['myonez'] },
     ],
   },
@@ -316,9 +390,9 @@ export const SKILL_GROUPS: SkillGroup[] = [
     description: 'Responsive web interfaces and cross-platform mobile apps with notification delivery.',
     skills: [
       { name: 'React' },
-      { name: 'React Native', projects: ['myonez'] },
-      { name: 'Expo', projects: ['myonez'] },
-      { name: 'TypeScript' },
+      { name: 'React Native', projects: ['myonez', 'alvix'] },
+      { name: 'Expo', projects: ['myonez', 'alvix'] },
+      { name: 'TypeScript', projects: ['alvix'] },
       { name: 'Flutter' },
     ],
   },
@@ -328,7 +402,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
     shortLabel: 'Databases',
     description: 'Relational schema modeling, integrity constraints, and query optimization.',
     skills: [
-      { name: 'PostgreSQL', projects: ['myonez', 'voluntree'] },
+      { name: 'PostgreSQL', projects: ['myonez', 'alvix', 'voluntree'] },
       { name: 'MySQL' },
       { name: 'Oracle' },
       { name: 'SQLite' },
@@ -342,15 +416,15 @@ export const SKILL_GROUPS: SkillGroup[] = [
     shortLabel: 'DevOps',
     description: 'Containerized workflows, automated checks, documentation, and cloud deployment.',
     skills: [
-      { name: 'Git', projects: ['myonez', 'voluntree', 'capsileaf'] },
-      { name: 'GitHub', projects: ['myonez', 'voluntree', 'capsileaf'] },
+      { name: 'Git', projects: ['myonez', 'alvix', 'voluntree', 'capsileaf'] },
+      { name: 'GitHub', projects: ['myonez', 'alvix', 'voluntree', 'capsileaf'] },
       { name: 'GitHub Actions (CI/CD)', projects: ['myonez'] },
       { name: 'Docker', projects: ['myonez'] },
       { name: 'Swagger/OpenAPI', projects: ['myonez'] },
       { name: 'pytest', projects: ['myonez'] },
       { name: 'Linux' },
       { name: 'Render' },
-      { name: 'Vercel', projects: ['voluntree'] },
+      { name: 'Vercel', projects: ['alvix', 'voluntree'] },
       { name: 'Hugging Face' },
       { name: 'GitHub Codespaces' },
     ],

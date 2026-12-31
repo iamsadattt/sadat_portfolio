@@ -5,7 +5,6 @@ import {
   FileText,
   Github,
   Mail,
-  MapPin,
   Phone,
 } from 'lucide-react';
 import { PROFILE } from '../data/cv';
@@ -45,25 +44,6 @@ export function Hero({ onCopy, onOpenResume }: HeroProps) {
         <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
           {/* Left column */}
           <div className="flex flex-col items-center text-center lg:col-span-7 lg:items-start lg:text-left">
-            <motion.div
-              variants={fadeUp}
-              initial="hidden"
-              animate="visible"
-              custom={0}
-              className="mb-6 inline-flex flex-wrap items-center justify-center gap-2.5 rounded-full border border-[var(--border)] bg-[var(--surface)]/90 px-3.5 py-1.5 text-xs shadow-sm backdrop-blur-sm"
-            >
-              <span className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[var(--accent)] opacity-70" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-[var(--accent)]" />
-              </span>
-              <span className="font-medium text-[var(--text)]">Open to Software Engineer roles</span>
-              <span className="hidden text-[var(--text-muted)] sm:inline">·</span>
-              <span className="hidden items-center gap-1 text-[var(--text-secondary)] sm:inline-flex">
-                <MapPin className="h-3 w-3 text-[var(--accent)]" />
-                {PROFILE.location}
-              </span>
-            </motion.div>
-
             <motion.h1
               variants={fadeUp}
               initial="hidden"

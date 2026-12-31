@@ -10,6 +10,7 @@ import {
   Lock,
   RefreshCw,
   ShieldCheck,
+  Smartphone,
   Users,
 } from 'lucide-react';
 import type { Project } from '../data/cv';
@@ -460,6 +461,173 @@ function CapsileafPreview() {
   );
 }
 
+/* -------------------------------------------------------------------------- */
+/* Alvix Portal: Interactive Role Switcher & Token Rotation walkthrough        */
+/* -------------------------------------------------------------------------- */
+type AlvixRole = 'super_admin' | 'admin' | 'applicant';
+
+const ALVIX_ROLES: {
+  id: AlvixRole;
+  label: string;
+  badge: string;
+  tabs: string[];
+  access: string;
+  capabilities: string[];
+}[] = [
+  {
+    id: 'super_admin',
+    label: 'Super Admin',
+    badge: 'role: SUPER_ADMIN',
+    tabs: ['Dashboard', 'Applicants', 'Applications', 'Manage', 'Account'],
+    access: 'Full + Deletions & Staff',
+    capabilities: [
+      'Create/manage Admin staff & reset passwords',
+      'Delete applicants, docs, apps & master data',
+      'Full KPI dashboard, watchlists & PDF/Excel exports',
+    ],
+  },
+  {
+    id: 'admin',
+    label: 'Admin',
+    badge: 'role: ADMIN',
+    tabs: ['Dashboard', 'Applicants', 'Applications', 'Manage', 'Account'],
+    access: 'Operations & Master Data',
+    capabilities: [
+      'Onboard applicants & assign 11-item checklists',
+      'Track applications with multi-field filters',
+      'Manage universities, programs, majors & intakes',
+    ],
+  },
+  {
+    id: 'applicant',
+    label: 'Applicant',
+    badge: 'role: APPLICANT',
+    tabs: ['Home', 'Applications', 'Documents', 'Profile'],
+    access: 'Self-Service Dossier',
+    capabilities: [
+      'View passport expiry & bank maturity reminders',
+      'Track live application stages & counselor notes',
+      'Check document progress & download dossier PDF',
+    ],
+  },
+];
+
+function AlvixPreview({ scope }: { scope: string }) {
+  const [role, setRole] = useState<AlvixRole>('super_admin');
+  const [rotated, setRotated] = useState(false);
+
+  const current = ALVIX_ROLES.find((r) => r.id === role) ?? ALVIX_ROLES[0];
+
+  return (
+    <div className="flex h-full flex-col justify-between rounded-xl border border-white/[0.08] bg-[#0b0e13] p-4 text-slate-100">
+      <div>
+        <div className="flex items-center justify-between gap-2 border-b border-white/[0.07] pb-3">
+          <div className="flex items-center gap-2 font-mono text-[11px] text-slate-300">
+            <Smartphone className="h-3.5 w-3.5 text-teal-400" />
+            <span>expo mobile portal</span>
+          </div>
+          <span className="rounded bg-teal-400/15 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-teal-300">
+            SDK 58 · APK
+          </span>
+        </div>
+
+        {/* Role switcher */}
+        <div className="mt-3 grid grid-cols-3 gap-1 rounded-lg bg-white/[0.04] p-1">
+          {ALVIX_ROLES.map((item) => {
+            const active = item.id === role;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => setRole(item.id)}
+                className={`relative rounded-md py-1.5 font-mono text-[10.5px] font-medium transition-colors cursor-pointer ${
+                  active ? 'text-teal-200' : 'text-slate-400 hover:text-slate-200'
+                }`}
+              >
+                {active && (
+                  <motion.span
+                    layoutId={`alvix-role-pill-${scope}`}
+                    transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                    className="absolute inset-0 rounded-md bg-teal-400/15 ring-1 ring-teal-400/35"
+                  />
+                )}
+                <span className="relative z-10">{item.label}</span>
+              </button>
+            );
+          })}
+        </div>
+
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={current.id}
+            initial={{ opacity: 0, y: 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -6 }}
+            transition={{ duration: 0.16 }}
+            className="mt-3.5 space-y-2.5"
+          >
+            <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[10.5px]">
+              <span className="inline-flex items-center gap-1.5 text-sky-300">
+                <Lock className="h-3 w-3" />
+                {current.badge}
+              </span>
+              <span className="text-teal-300">{current.access}</span>
+            </div>
+
+            <div className="flex flex-wrap gap-1">
+              {current.tabs.map((tab) => (
+                <span
+                  key={tab}
+                  className="rounded border border-white/[0.08] bg-black/35 px-2 py-0.5 font-mono text-[10px] text-slate-300"
+                >
+                  {tab}
+                </span>
+              ))}
+            </div>
+
+            <div className="space-y-1.5">
+              {current.capabilities.map((cap) => (
+                <div
+                  key={cap}
+                  className="flex items-center gap-2 rounded-lg border border-white/[0.06] bg-white/[0.025] px-3 py-1.5 text-xs text-slate-300"
+                >
+                  <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-teal-400" />
+                  <span>{cap}</span>
+                </div>
+              ))}
+            </div>
+          </motion.div>
+        </AnimatePresence>
+      </div>
+
+      {/* Silent token refresh simulator */}
+      <div className="mt-4 flex items-center justify-between gap-3 border-t border-white/[0.07] pt-3">
+        <div className="flex min-w-0 items-center gap-2 font-mono text-[10.5px]">
+          <RefreshCw
+            className={`h-3.5 w-3.5 shrink-0 ${
+              rotated ? 'text-emerald-400' : 'text-sky-400'
+            }`}
+          />
+          <span className="truncate text-slate-300">
+            {rotated ? '401 → rt_v1→v2 · 200 OK' : 'POST /auth/mobile/refresh'}
+          </span>
+        </div>
+        <button
+          type="button"
+          onClick={() => setRotated((prev) => !prev)}
+          className={`shrink-0 rounded-lg border px-2.5 py-1 font-mono text-[10.5px] font-medium transition-colors cursor-pointer ${
+            rotated
+              ? 'border-emerald-400/35 bg-emerald-400/10 text-emerald-200 hover:bg-emerald-400/15'
+              : 'border-teal-400/35 bg-teal-400/10 text-teal-200 hover:bg-teal-400/20'
+          }`}
+        >
+          {rotated ? 'Reset' : 'Rotate Token'}
+        </button>
+      </div>
+    </div>
+  );
+}
+
 export function ProjectPreview({
   projectId,
   scope = 'card',
@@ -468,6 +636,7 @@ export function ProjectPreview({
   scope?: string;
 }) {
   if (projectId === 'myonez') return <MyonezPreview />;
+  if (projectId === 'alvix') return <AlvixPreview scope={scope} />;
   if (projectId === 'voluntree') return <VoluntreePreview scope={scope} />;
   return <CapsileafPreview />;
 }
