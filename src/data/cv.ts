@@ -53,7 +53,7 @@ export const PROFILE = {
   phoneHref: '+8801627325277',
   github: 'https://github.com/iamsadattt',
   githubHandle: 'iamsadattt',
-  legacyPortfolio: 'https://iamsadattt.github.io/Portfolio/main',
+  portfolio: 'https://sadatsamin.vercel.app',
   summary:
     'Computer Science and Engineering undergraduate with 4 months of backend internship experience building scalable RESTful APIs, relational database schemas and secure authentication workflows. Proficient in Python, Django, Redis, Celery, PostgreSQL, React, React Native/Expo and PyTorch, with hands-on experience in API-first full-stack systems, CI/CD with GitHub Actions and applied computer vision.',
   motivation:
@@ -90,7 +90,7 @@ export const PROJECTS: Project[] = [
     role: 'Backend Co-Developer & Mobile Integration',
     categories: ['backend', 'fullstack'],
     summary:
-      'API-first personal relationship manager serving web and mobile clients with AI-drafted outreach messages, WhatsApp handoff, rotating JWT security, and scheduled push reminders.',
+      'API-first personal relationship manager serving web and mobile clients with AI-drafted outreach messages, 5-channel handoffs (WhatsApp, Telegram, Gmail, Messenger, SMS), rotating JWT security, and scheduled push reminders.',
     highlights: [
       'Co-developed the API-first backend serving web and mobile clients, with AI-drafted messages, WhatsApp handoff and CI/CD via GitHub Actions.',
       'Built email OTP sign-in, password reset and JWT authentication with rotating refresh tokens.',
@@ -104,12 +104,19 @@ export const PROJECTS: Project[] = [
       'Neon Postgres',
       'React Native',
       'Expo',
+      'TypeScript',
       'Docker',
       'GitHub Actions',
       'Swagger/OpenAPI',
       'pytest',
+      'Vercel',
     ],
     links: [
+      {
+        label: 'Live Demo',
+        href: 'https://myonez.vercel.app/',
+        kind: 'live',
+      },
       {
         label: 'Download APK',
         href: 'https://github.com/iamsadattt/My0neZ/releases/download/v1.0.0/MyoneZ.apk',
@@ -191,7 +198,7 @@ export const PROJECTS: Project[] = [
       },
       {
         label: 'GitHub',
-        href: 'https://github.com/iamsadattt/alvix-p0rtal',
+        href: 'https://github.com/iamsadattt/alvix-p0rtal#mobile-setup',
         kind: 'github',
       },
     ],
@@ -244,8 +251,10 @@ export const PROJECTS: Project[] = [
       'Django',
       'JavaScript',
       'PostgreSQL',
+      'Neon Postgres',
       'Selenium',
       'RBAC',
+      'Vercel',
     ],
     links: [
       {
@@ -359,6 +368,8 @@ export const SKILL_GROUPS: SkillGroup[] = [
       { name: 'Python', projects: ['myonez', 'voluntree', 'capsileaf'] },
       { name: 'Django', projects: ['myonez', 'voluntree'] },
       { name: 'Django REST Framework', projects: ['myonez'] },
+      { name: 'NestJS', projects: ['alvix'] },
+      { name: 'TypeORM', projects: ['alvix'] },
       { name: 'REST API Design', projects: ['myonez', 'alvix', 'voluntree'] },
       { name: 'API-First Architecture', projects: ['myonez', 'alvix'] },
       { name: 'Celery', projects: ['myonez'] },
@@ -392,7 +403,10 @@ export const SKILL_GROUPS: SkillGroup[] = [
       { name: 'React' },
       { name: 'React Native', projects: ['myonez', 'alvix'] },
       { name: 'Expo', projects: ['myonez', 'alvix'] },
-      { name: 'TypeScript', projects: ['alvix'] },
+      { name: 'Expo Router', projects: ['alvix'] },
+      { name: 'Expo EAS', projects: ['alvix'] },
+      { name: 'Push Notifications', projects: ['myonez'] },
+      { name: 'TypeScript', projects: ['myonez', 'alvix'] },
       { name: 'Flutter' },
     ],
   },
@@ -403,6 +417,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
     description: 'Relational schema modeling, integrity constraints, and query optimization.',
     skills: [
       { name: 'PostgreSQL', projects: ['myonez', 'alvix', 'voluntree'] },
+      { name: 'Neon Postgres', projects: ['myonez', 'alvix', 'voluntree'] },
       { name: 'MySQL' },
       { name: 'Oracle' },
       { name: 'SQLite' },
@@ -422,9 +437,10 @@ export const SKILL_GROUPS: SkillGroup[] = [
       { name: 'Docker', projects: ['myonez'] },
       { name: 'Swagger/OpenAPI', projects: ['myonez'] },
       { name: 'pytest', projects: ['myonez'] },
+      { name: 'Selenium', projects: ['voluntree'] },
       { name: 'Linux' },
       { name: 'Render' },
-      { name: 'Vercel', projects: ['alvix', 'voluntree'] },
+      { name: 'Vercel', projects: ['myonez', 'alvix', 'voluntree'] },
       { name: 'Hugging Face' },
       { name: 'GitHub Codespaces' },
     ],
@@ -467,7 +483,7 @@ export const PLAIN_TEXT_CV = `MD. SADAT SAMIN
 Software Engineer | Software Developer
 +880-1627-325277 | md.sadatsamin@gmail.com | Dhaka, Bangladesh
 GitHub: https://github.com/iamsadattt
-Portfolio: https://iamsadattt.github.io/Portfolio/main
+Portfolio: ${PROFILE.portfolio}
 
 SUMMARY
 ${PROFILE.summary} ${PROFILE.motivation}
@@ -480,12 +496,14 @@ Backend Developer Intern — Eutropia IT (Dhaka, Bangladesh) | Aug 2026 – Dec 
 ${EXPERIENCE[0].highlights.map((h) => `- ${h}`).join('\n')}
 
 PROJECTS
-${PROJECTS.map(
-  (p) =>
-    `${p.title} – ${p.subtitle} (${p.context})\nStack: ${p.stack.join(', ')}\n${p.highlights
-      .map((h) => `- ${h}`)
-      .join('\n')}\nLinks: ${p.links.map((l) => `${l.label}: ${l.href}`).join(' | ')}`
-).join('\n\n')}
+${PROJECTS.filter((p) => p.id !== 'capsileaf')
+  .map(
+    (p) =>
+      `${p.title} – ${p.subtitle} (${p.context})\nStack: ${p.stack.join(', ')}\n${p.highlights
+        .map((h) => `- ${h}`)
+        .join('\n')}\nLinks: ${p.links.map((l) => `${l.label}: ${l.href}`).join(' | ')}`
+  )
+  .join('\n\n')}
 
 EDUCATION
 B.Sc. in CSE — University of Asia Pacific, Dhaka (2023 – 2026) | CGPA: 3.10/4.00

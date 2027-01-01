@@ -9,7 +9,7 @@ interface ResumeModalProps {
   onCopy: (text: string, label: string) => void;
 }
 
-const CV_URL = './Md_Sadat_Samin_CV.pdf?v=2';
+const CV_URL = './Md_Sadat_Samin_CV.pdf?v=3';
 
 export function ResumeModal({ open, onClose, onCopy }: ResumeModalProps) {
   useEffect(() => {

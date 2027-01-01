@@ -7,6 +7,7 @@ Personal software engineering portfolio built with **React 19**, **TypeScript**,
 - **Balanced Two-Column Hero** with portrait frame, quick copy contact actions, and printable CV access
 - **Filterable Projects** with interactive architecture walkthroughs:
   - **MyoneZ** — Email OTP → Rotating JWT → Celery/Redis → Expo Push notification flow
+  - **Alvix Portal** — 3-role Expo Android portal (`Super Admin`, `Admin`, `Applicant`) & rotating token refresh simulator
   - **VolunTree** — Multi-role RBAC switcher (`Volunteer`, `NGO`, `Admin`) and simulated certificate approval gate
   - **CapsiLeaf** — `OpenCV` → `ResNet50` → Top-3 output pipeline explorer (`91.98%` test accuracy across `18` cultivars)
 - **Case Study Slide-Over Drawer** with system architecture breakdown and Prev/Next navigation

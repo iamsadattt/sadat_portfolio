@@ -77,7 +77,7 @@ export function Hero({ onCopy, onOpenResume }: HeroProps) {
               </span>{' '}
               at Eutropia IT. Building across{' '}
               <span className="font-medium text-[var(--text)]">
-                Python, Django, PostgreSQL, Redis, Celery, React Native
+                Python, Django, NestJS, PostgreSQL, Redis, Celery, TypeScript, React Native
               </span>{' '}
               and <span className="font-medium text-[var(--text)]">PyTorch</span> with a focus on
               clean, maintainable software.

@@ -43,7 +43,7 @@ const MYONEZ_STEPS = [
     endpoint: 'QUEUE redis://reminders',
     status: 'QUEUED',
     title: 'Follow-up reminder scheduled',
-    detail: 'AI-drafted message + WhatsApp handoff metadata stored for scheduled dispatch.',
+    detail: 'AI-drafted message + 5-channel handoff (WhatsApp, Telegram, Gmail, Messenger, SMS).',
     badge: 'worker: celery@default',
   },
   {
