@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Copy, Download, ExternalLink, FileText, X } from 'lucide-react';
 import { PLAIN_TEXT_CV } from '../data/cv';
+import { MobilePdfViewer } from './MobilePdfViewer';
 
 interface ResumeModalProps {
   open: boolean;
@@ -93,26 +94,18 @@ export function ResumeModal({ open, onClose, onCopy }: ResumeModalProps) {
               </div>
             </div>
 
-            {/* Embedded PDF preview */}
-            <div className="flex-1 bg-neutral-200/80 dark:bg-neutral-950/90">
+            {/* Mobile canvas renderer (Android Chrome blocks inline PDF iframes) */}
+            <div className="flex-1 overflow-hidden sm:hidden">
+              <MobilePdfViewer url={CV_URL} />
+            </div>
+
+            {/* Desktop native PDF viewer (preserves selectable text & clickable links) */}
+            <div className="hidden flex-1 bg-neutral-200/80 dark:bg-neutral-950/90 sm:block">
               <iframe
                 src={`${CV_URL}#view=FitH`}
                 title="Md. Sadat Samin — CV PDF Preview"
                 className="h-full w-full border-0"
               />
-            </div>
-
-            {/* Mobile-friendly hint footer */}
-            <div className="flex items-center justify-between gap-3 border-t border-[var(--border)] bg-[var(--surface)] px-4 py-2 text-[11px] text-[var(--text-muted)] sm:hidden">
-              <span>If inline preview is blank on mobile:</span>
-              <a
-                href={CV_URL}
-                target="_blank"
-                rel="noreferrer"
-                className="font-semibold text-[var(--accent)] underline"
-              >
-                Open PDF
-              </a>
             </div>
           </motion.div>
         </div>
